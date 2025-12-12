@@ -29,16 +29,30 @@ public class Controller {
     public void processOperator(ActionEvent event){
         String value = ((Button)event.getSource()).getText();
 
-        if (!value.equals("=") && !value.equals("C")){
-            if (!operator.isEmpty()) return;
+        if(!value.equals("=") && !value.equals("C")){
+            
+            //handles the operators
+            if(!operator.isEmpty()) return;
 
             operator = value;
             number1 = Long.parseLong(display.getText());
             display.setText("");
-        } else  if(value.equals("C")){
+        } else if(value.equals("C")) {
+            //Handle clear
             operator = "";
-            number1 =  0;
+            number1 = 0;
             display.setText("");
+            start = true;
+        } else {
+            //Handle Equals (=)
+            if (operator.isEmpty()) return;
+
+            long number2 = Long.parseLong(display.getText());
+
+            //Uses the existing calculate method
+            float output = calculate(number1, number2, operator);
+            display.setText(String.valueOf(output));
+            operator = "";
             start = true;
         }
     }
